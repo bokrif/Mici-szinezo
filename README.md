@@ -28,6 +28,7 @@ Egyszerű, ingyenes színező és rajzoló app gyerekeknek, elsősorban iPadre. 
 - A színezés nem megy rá a fekete vonalakra, és a radír sem törli le őket.
 - **Visszavonás** (az utolsó 10 lépés), **törlés** megerősítéssel, és **mentés a Fotókba**.
 - A félbehagyott rajzokat magától megjegyzi. A kezdőképernyőn látszik, melyik képpel hol tart a gyerek.
+- **Halk zenedoboz-zene** szól rajzolás közben: egy saját dallam, valamint a *Csendes éj* és a *Csengő (Jingle Bells)*, amelyek közkincsek. A hang gomb (♪) a kezdőképernyő jobb felső sarkában és a rajzoló képernyő felső sávjában kapcsolja ki és be. Az app megjegyzi a választást.
 - Telepítés után **internet nélkül** is működik.
 - Nincs benne reklám, vásárlás, regisztráció vagy külső link.
 
@@ -38,6 +39,8 @@ Ez egy telepíthető webapp (PWA), ezért nem kell hozzá App Store, Mac vagy fe
 1. Az iPaden nyisd meg Safariban: <https://bokrif.github.io/Mici-szinezo/>
 2. Koppints a **Megosztás** gombra (négyzet felfelé mutató nyíllal), majd válaszd a **Főképernyőhöz adás** pontot.
 3. A főképernyőn megjelenik a **Mici Színező** ikon. Innen indítva teljes képernyőn fut, böngészősáv nélkül.
+
+Ha nem szól a zene, nézd meg, hogy az iPad nincs-e némítva, és hogy fel van-e hangosítva. A böngészők csak az első koppintás után engednek hangot lejátszani, ezért a zene az első érintésre indul.
 
 Tipp: kisgyereknek érdemes bekapcsolni az iPadben az **Irányított hozzáférést** (Beállítások → Kisegítő lehetőségek → Irányított hozzáférés). Így nem tud véletlenül kilépni az appból.
 
@@ -76,6 +79,7 @@ Utána nyisd meg a böngészőben a `http://localhost:8000` címet.
 | `styles.css` | a megjelenés (fekvő és álló iPadre is) |
 | `app.js` | a rajzolás, ecsetek, kitöltés, mentés |
 | `drawings.js` | a kiszínezhető képek (SVG vonalrajzok) |
+| `music.js` | a háttérzene (Web Audio API, hangfájlok nélkül) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | telepítés és offline működés |
 | `.github/workflows/pages.yml` | automatikus közzététel GitHub Pages-en |
 
