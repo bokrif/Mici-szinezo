@@ -723,26 +723,39 @@
 
   async function renderGallery() {
     const g = $('#gallery');
-    const all = [BLANK, ...window.DRAWINGS];
+    const xmas = window.DRAWINGS.filter((d) => d.group === 'karacsony');
+    const rest = [BLANK, ...window.DRAWINGS.filter((d) => !d.group)];
+    const sections = xmas.length ? [['Karácsonyi képek', xmas], ['További képek', rest]] : [[null, rest]];
+    const all = [...xmas, ...rest];
     g.innerHTML = '';
-    all.forEach((d, i) => {
-      const b = document.createElement('button');
-      b.className = 'card' + (d.svg ? '' : ' card-blank');
-      b.style.setProperty('--tilt', `${((i * 37) % 7) - 3}deg`);
-      b.setAttribute('aria-label', d.name);
-      b.innerHTML =
-        `<span class="thumb"><img class="t-paint" alt="" hidden>` +
-        (d.svg ? `<img class="t-lines" alt="" src="${svgUrl(d.svg)}">` : `<span class="blank-mark" aria-hidden="true">${ICONS.pencilBig}</span>`) +
-        `</span><span class="card-name">${d.name}</span>`;
-      b.addEventListener('click', () => openDrawing(d));
-      g.appendChild(b);
-      d._card = b;
-    });
+    let i = 0;
+    for (const [title, items] of sections) {
+      if (title) {
+        const h = document.createElement('h2');
+        h.className = 'gallery-heading';
+        h.textContent = title;
+        g.appendChild(h);
+      }
+      for (const d of items) addCard(g, d, i++);
+    }
     for (const d of all) {
       let tb = thumbs.get(d.id);
       if (!tb) { const s = await dbGet(d.id); tb = s && s.thumb; if (tb) thumbs.set(d.id, tb); }
       setCardThumb(d, tb);
     }
+  }
+  function addCard(g, d, i) {
+    const b = document.createElement('button');
+    b.className = 'card' + (d.svg ? '' : ' card-blank');
+    b.style.setProperty('--tilt', `${((i * 37) % 7) - 3}deg`);
+    b.setAttribute('aria-label', d.name);
+    b.innerHTML =
+      `<span class="thumb"><img class="t-paint" alt="" hidden>` +
+      (d.svg ? `<img class="t-lines" alt="" src="${svgUrl(d.svg)}">` : `<span class="blank-mark" aria-hidden="true">${ICONS.pencilBig}</span>`) +
+      `</span><span class="card-name">${d.name}</span>`;
+    b.addEventListener('click', () => openDrawing(d));
+    g.appendChild(b);
+    d._card = b;
   }
   function setCardThumb(d, blob) {
     const img = d._card && d._card.querySelector('.t-paint');

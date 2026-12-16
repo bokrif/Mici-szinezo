@@ -327,6 +327,151 @@
       `<path d="M660 548 C 680 538 690 543 698 556 C 682 560 670 558 660 548 Z"/>`
   );
 
+
+  // ================================================================ Karácsony
+  function snowflake(cx, cy, r) {
+    let d = '';
+    for (let i = 0; i < 3; i++) {
+      const a = (i * 60 * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a);
+      d += `M${r1(cx - r * c)} ${r1(cy - r * sn)} L${r1(cx + r * c)} ${r1(cy + r * sn)} `;
+      for (const k of [-1, 1]) {
+        const bx = cx + k * r * 0.55 * c, by = cy + k * r * 0.55 * sn;
+        for (const t of [-1, 1]) {
+          const ex = bx + k * r * 0.32 * Math.cos(a + t * 0.8), ey = by + k * r * 0.32 * Math.sin(a + t * 0.8);
+          d += `M${r1(bx)} ${r1(by)} L${r1(ex)} ${r1(ey)} `;
+        }
+      }
+    }
+    return open(d, 'stroke-width="4"');
+  }
+  // Vastag, kitölthető "cső" vonal: fekete körvonal, fehér belső (agancs, cukorpálca).
+  const tube = (ds, w = 26) =>
+    ds.map((d) => `<path d="${d}" fill="none" stroke-width="${w}"/>`).join('') +
+    ds.map((d) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w - 12}"/>`).join('');
+  function holly(cx, cy, s, flip = 1) {
+    const leaf = (rot) => `<path d="M${cx} ${cy} C ${r1(cx + 20 * s)} ${r1(cy - 30 * s)} ${r1(cx + 60 * s)} ${r1(cy - 34 * s)} ${r1(cx + 78 * s)} ${r1(cy - 12 * s)} C ${r1(cx + 58 * s)} ${r1(cy + 8 * s)} ${r1(cx + 26 * s)} ${r1(cy + 14 * s)} ${cx} ${cy} Z" transform="rotate(${rot} ${cx} ${cy})"/>`;
+    return leaf(-35 + flip * 10) + leaf(85 + flip * 10) + leaf(205 + flip * 10) +
+      `<circle cx="${r1(cx - 6 * s)}" cy="${r1(cy - 10 * s)}" r="${r1(11 * s)}"/><circle cx="${r1(cx + 12 * s)}" cy="${r1(cy + 6 * s)}" r="${r1(11 * s)}"/><circle cx="${r1(cx - 12 * s)}" cy="${r1(cy + 12 * s)}" r="${r1(11 * s)}"/>`;
+  }
+  function present(x, y, w, h, bow = true) {
+    const cx = x + w / 2;
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>` +
+      `<rect x="${x - 8}" y="${y - 22}" width="${w + 16}" height="26"/>` +
+      `<rect x="${cx - 10}" y="${y - 22}" width="20" height="${h + 22}"/>` +
+      (bow ? `<path d="M${cx} ${y - 22} C ${cx - 40} ${y - 60} ${cx - 50} ${y - 20} ${cx} ${y - 22} Z"/><path d="M${cx} ${y - 22} C ${cx + 40} ${y - 60} ${cx + 50} ${y - 20} ${cx} ${y - 22} Z"/>` : '');
+  }
+
+  // ---------------------------------------------------------------- Karácsonyfa
+  const xmasTree = wrap(
+    snowflake(90, 90, 30) + snowflake(710, 110, 26) + snowflake(120, 330, 20) + snowflake(690, 330, 22) +
+      hills(540) +
+      `<rect x="370" y="460" width="60" height="75"/>` +
+      `<path d="M400 250 L210 470 Q 257 495 305 470 Q 352 495 400 470 Q 447 495 495 470 Q 542 495 590 470 Z"/>` +
+      open('M272 400 Q 400 452 526 396') +
+      `<circle cx="292" cy="440" r="15"/><circle cx="380" cy="420" r="15"/><circle cx="478" cy="446" r="15"/><circle cx="520" cy="415" r="13"/>` +
+      `<path d="M400 160 L250 350 Q 300 372 350 350 Q 400 372 450 350 Q 500 372 550 350 Z"/>` +
+      open('M318 270 Q 400 306 486 262') +
+      `<circle cx="322" cy="318" r="15"/><circle cx="462" cy="300" r="15"/><circle cx="400" cy="330" r="13"/>` +
+      `<path d="M400 80 L290 240 Q 345 260 400 240 Q 455 260 510 240 Z"/>` +
+      `<circle cx="352" cy="208" r="12"/><circle cx="445" cy="216" r="12"/>` + heart(400, 190, 14) +
+      star(400, 74, 42) +
+      present(190, 480, 110, 75) + present(510, 495, 90, 60)
+  );
+
+  // ---------------------------------------------------------------- Hóember
+  const snowman = wrap(
+    snowflake(100, 90, 28) + snowflake(700, 80, 24) + snowflake(640, 230, 16) + snowflake(150, 260, 18) + star(700, 400, 18) + star(110, 430, 22) +
+      hills(548) +
+      open('M330 290 L232 222 M262 243 L240 204 M470 290 L568 222 M538 243 L560 204') +
+      `<circle cx="400" cy="452" r="120"/>` +
+      `<circle cx="400" cy="292" r="86"/>` +
+      `<circle cx="400" cy="160" r="62"/>` +
+      `<rect x="355" y="34" width="90" height="74" rx="6"/><rect x="355" y="84" width="90" height="18"/>` +
+      `<ellipse cx="400" cy="106" rx="72" ry="14"/>` +
+      `<path d="M428 232 L444 322 L482 314 L464 226 Z"/>` + open('M450 312 L446 332 M462 310 L460 330 M474 308 L474 328') +
+      `<path d="M334 206 C 370 232 430 232 466 206 L470 232 C 430 258 370 258 330 232 Z"/>` +
+      dot(378, 150, 8) + dot(422, 150, 8) + shine(380, 147, 2.5) + shine(424, 147, 2.5) +
+      `<path d="M400 166 L456 178 L400 186 Z"/>` +
+      dot(374, 194, 4.5) + dot(387, 202, 4.5) + dot(400, 205, 4.5) + dot(413, 202, 4.5) + dot(426, 194, 4.5) +
+      `<circle cx="400" cy="290" r="11"/><circle cx="400" cy="335" r="11"/><circle cx="400" cy="400" r="13"/><circle cx="400" cy="450" r="13"/>`
+  );
+
+  // ---------------------------------------------------------------- Mézeskalács-ház
+  let roofIcing = 'M215 272';
+  for (let x = 215; x < 585; x += 37) roofIcing += ` Q ${x + 18.5} 300 ${x + 37} 272`;
+  const caneL = 'M160 540 L160 410 A28 28 0 0 1 216 410 L216 424';
+  const caneR = 'M640 540 L640 410 A28 28 0 0 0 584 410 L584 424';
+  const gingerHouse = wrap(
+    snowflake(90, 80, 26) + snowflake(710, 70, 24) + snowflake(700, 250, 16) + snowflake(110, 240, 18) +
+      hills(530) +
+      `<rect x="470" y="140" width="46" height="80"/>` +
+      `<rect x="232" y="262" width="336" height="262"/>` +
+      `<path d="M198 278 L400 108 L602 278 Z"/>` + open(roofIcing) +
+      `<circle cx="300" cy="240" r="12"/><circle cx="350" cy="200" r="12"/><circle cx="400" cy="160" r="13"/><circle cx="450" cy="200" r="12"/><circle cx="500" cy="240" r="12"/>` +
+      `<path d="M360 524 L360 436 A40 40 0 0 1 440 436 L440 524 Z"/>` + dot(425, 480, 6) +
+      `<rect x="262" y="320" width="70" height="70"/>` + open('M297 320 L297 390 M262 355 L332 355') +
+      `<rect x="468" y="320" width="70" height="70"/>` + open('M503 320 L503 390 M468 355 L538 355') +
+      `<circle cx="285" cy="460" r="22"/>` + open('M285 438 C 300 452 300 468 285 482 M263 460 C 277 445 293 445 307 460') +
+      `<circle cx="515" cy="460" r="22"/>` + open('M515 438 C 530 452 530 468 515 482 M493 460 C 507 445 523 445 537 460') +
+      tube([caneL]) + open('M147 520 L173 506 M147 490 L173 476 M147 460 L173 446 M147 430 L173 416', 'stroke-width="5"') +
+      tube([caneR]) + open('M627 520 L653 506 M627 490 L653 476 M627 460 L653 446 M627 430 L653 416', 'stroke-width="5"')
+  );
+
+  // ---------------------------------------------------------------- Mikulás
+  const santa = wrap(
+    snowflake(90, 90, 28) + snowflake(110, 300, 18) + snowflake(700, 380, 22) + star(690, 520, 20) + star(110, 500, 22) +
+      `<path d="M170 610 C 180 500 250 452 330 442 L470 442 C 550 452 620 500 630 610 Z"/>` +
+      `<path d="M300 300 C 290 360 300 420 330 452 C 345 480 370 492 400 494 C 430 492 455 480 470 452 C 500 420 510 360 500 300 Z"/>` +
+      open('M320 400 C 335 420 345 430 360 432 M480 400 C 465 420 455 430 440 432 M370 460 C 385 470 415 470 430 460') +
+      `<ellipse cx="400" cy="282" rx="86" ry="84"/>` +
+      `<path d="M290 214 C 300 110 380 62 470 78 C 545 92 585 150 592 226 L560 232 C 552 180 525 150 490 140 C 500 170 506 196 508 212 Z"/>` +
+      `<circle cx="590" cy="244" r="30"/>` +
+      `<rect x="272" y="190" width="256" height="56" rx="28"/>` +
+      open('M345 260 C 355 250 372 250 382 258 M418 258 C 428 250 445 250 455 260') +
+      dot(364, 282, 8) + dot(436, 282, 8) + shine(366, 279, 2.5) + shine(438, 279, 2.5) +
+      `<circle cx="336" cy="312" r="14"/><circle cx="464" cy="312" r="14"/>` +
+      `<path d="M400 340 C 380 318 342 318 330 340 C 346 362 382 360 400 345 Z"/><path d="M400 340 C 420 318 458 318 470 340 C 454 362 418 360 400 345 Z"/>` +
+      `<circle cx="400" cy="318" r="17"/>` +
+      open('M386 370 Q 400 382 414 370')
+  );
+
+  // ---------------------------------------------------------------- Rénszarvas
+  const antlerL = ['M362 168 C 340 115 300 86 258 74', 'M320 104 C 310 76 312 54 324 32', 'M288 84 C 272 66 264 50 262 30'];
+  const antlerR = antlerL.map((d) => d.replace(/(-?\d+\.?\d*) (-?\d+\.?\d*)/g, (m, x, y) => `${800 - +x} ${y}`));
+  const reindeer = wrap(
+    snowflake(100, 330, 22) + snowflake(700, 330, 24) + star(110, 520, 22) + star(690, 520, 20) + star(90, 120, 16) + star(710, 130, 16) +
+      tube([...antlerL, ...antlerR]) +
+      `<path d="M345 400 L328 600 L472 600 L455 400 Z"/>` +
+      `<path d="M330 205 C 272 172 230 186 220 212 C 252 232 302 232 334 218 Z"/><path d="M470 205 C 528 172 570 186 580 212 C 548 232 498 232 466 218 Z"/>` +
+      `<path d="M318 208 C 280 192 254 198 244 210 C 266 220 296 222 318 214 Z"/><path d="M482 208 C 520 192 546 198 556 210 C 534 220 504 222 482 214 Z"/>` +
+      `<ellipse cx="400" cy="262" rx="96" ry="102"/>` +
+      `<ellipse cx="400" cy="364" rx="76" ry="70"/>` +
+      `<circle cx="400" cy="378" r="30"/>` + shine(390, 368, 6) +
+      open('M378 418 Q 400 430 422 418') +
+      dot(364, 250, 11) + dot(436, 250, 11) + shine(367, 246, 3.5) + shine(439, 246, 3.5) +
+      `<circle cx="330" cy="302" r="14"/><circle cx="470" cy="302" r="14"/>` +
+      `<path d="M440 500 L456 592 L496 582 L470 496 Z"/>` + open('M449 530 L478 524 M453 556 L484 548') +
+      `<path d="M326 456 C 370 482 430 482 474 456 L478 496 C 430 522 370 522 322 496 Z"/>` +
+      `<circle cx="400" cy="522" r="17"/>` + open('M386 526 L414 526') + dot(400, 532, 3)
+  );
+
+  // ---------------------------------------------------------------- Karácsonyi zokni
+  const sockPath = 'M330 150 L330 380 C 330 462 380 522 462 522 C 532 522 566 470 546 430 C 530 400 494 394 462 394 L462 150 Z';
+  const sockClip = `<clipPath id="sock"><path d="${sockPath}"/></clipPath>`;
+  const stocking = wrap(
+    snowflake(110, 300, 22) + snowflake(690, 300, 20) + star(700, 120, 20) + star(640, 470, 16) +
+      holly(130, 120, 1) + holly(670, 530, 1, -1) +
+      present(392, 52, 58, 50, false) +
+      tube(['M372 150 L372 58 A30 30 0 0 0 312 58 L312 72']) +
+      open('M361 136 L383 124 M361 112 L383 100 M361 88 L383 76', 'stroke-width="5"') +
+      `<path d="${sockPath}"/>` +
+      `<g clip-path="url(#sock)"><circle cx="330" cy="520" r="78"/><circle cx="576" cy="480" r="92"/>${open('M300 230 L480 230 M300 290 L480 290 M300 350 L480 350')}</g>` +
+      `<path d="${sockPath}" fill="none"/>` +
+      `<rect x="308" y="96" width="176" height="70" rx="22"/>` + star(396, 131, 20) +
+      `<circle cx="470" cy="88" r="14" fill="none"/>`,
+    sockClip
+  );
+
   window.DRAWINGS = [
     { id: 'cica', name: 'Cica', svg: cat },
     { id: 'egyszarvu', name: 'Egyszarvú', svg: unicorn },
@@ -340,5 +485,11 @@
     { id: 'katica', name: 'Katica', svg: ladybug },
     { id: 'hal', name: 'Halacska', svg: fish },
     { id: 'haz', name: 'Házikó', svg: house },
+    { id: 'karacsonyfa', name: 'Karácsonyfa', svg: xmasTree, group: 'karacsony' },
+    { id: 'hoember', name: 'Hóember', svg: snowman, group: 'karacsony' },
+    { id: 'mikulas', name: 'Mikulás', svg: santa, group: 'karacsony' },
+    { id: 'renszarvas', name: 'Rénszarvas', svg: reindeer, group: 'karacsony' },
+    { id: 'mezeskalacs-haz', name: 'Mézeskalács-ház', svg: gingerHouse, group: 'karacsony' },
+    { id: 'zokni', name: 'Karácsonyi zokni', svg: stocking, group: 'karacsony' },
   ];
 })();
