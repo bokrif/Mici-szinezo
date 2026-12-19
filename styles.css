@@ -337,7 +337,23 @@ svg { display: block; }
 .close { position: absolute; top: 14px; right: 14px; width: 48px; height: 48px; border-radius: 16px; background: var(--well); box-shadow: none; }
 .close svg { width: 24px; height: 24px; }
 
+/* ------------------------------------------------------------ zene gomb */
+#home { position: relative; }
+.home-music {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top, 0px));
+  right: max(18px, env(safe-area-inset-right, 0px));
+  z-index: 2;
+}
+.btn-music { color: var(--ink-soft); }
+.btn-music.on { color: var(--accent); }
+.btn-music.on svg { animation: bob 1.6s ease-in-out infinite; }
+@keyframes bob {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(6deg) translateY(-2px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .brand h1 span, .sparkle { animation: none; }
+  .brand h1 span, .sparkle, .btn-music.on svg { animation: none; }
   .sparkle { opacity: .9; transform: none; }
 }

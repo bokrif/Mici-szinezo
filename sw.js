@@ -1,7 +1,7 @@
 /* Offline gyorsítótár: az app internet nélkül is működik, ha egyszer már megnyitottad. */
 const CACHE = 'mici-szinezo-v2';
 const FILES = [
-  './', 'index.html', 'styles.css', 'app.js', 'drawings.js', 'manifest.webmanifest',
+  './', 'index.html', 'styles.css', 'app.js', 'drawings.js', 'music.js', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
 ];
 
