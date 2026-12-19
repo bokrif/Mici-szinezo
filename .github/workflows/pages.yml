@@ -25,7 +25,12 @@ jobs:
       - name: Weboldal fájljainak összegyűjtése
         run: |
           mkdir _site
-          cp -r index.html styles.css app.js drawings.js sw.js manifest.webmanifest icons .nojekyll _site/
+          cp -r *.html *.css *.js *.webmanifest icons .nojekyll _site/
+      - name: Ellenőrzés, hogy minden offline fájl felkerül-e
+        run: |
+          for f in $(grep -oE "'[^']+'" sw.js | tr -d "'" | grep -E '\.(html|css|js|webmanifest|png)$'); do
+            test -f "_site/$f" || { echo "Hiányzik a közzétett oldalról: $f"; exit 1; }
+          done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
