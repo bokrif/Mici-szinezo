@@ -21,7 +21,7 @@ Egyszerű, ingyenes színező és rajzoló app gyerekeknek, elsősorban iPadre. 
 
 ## Funkciók
 
-- **12 kiszínezhető kép**: cica, egyszarvú, pillangó, virág, szivárvány, kastély, torta, maci, fagyi, katica, halacska, házikó. Van **üres lap** is szabad rajzoláshoz.
+- **18 kiszínezhető kép**: cica, egyszarvú, pillangó, virág, szivárvány, kastély, torta, maci, fagyi, katica, halacska, házikó, valamint **6 karácsonyi kép**: karácsonyfa, hóember, Mikulás, rénszarvas, mézeskalács-ház és karácsonyi zokni. Van **üres lap** is szabad rajzoláshoz.
 - **7 eszköz**: filc, zsírkréta, ecset, spray, matrica (csillag, szív, virág), festékes vödör (egy koppintással kitölt egy részt) és radír.
 - **4 vonalvastagság**. Apple Pencillel a nyomásra is vastagodik a vonal.
 - **25 szín**: 17 sima szín, **szivárvány**, 6 **csillámos** (arany, ezüst, rózsaszín, lila, kék, türkiz) és **szivárvány-csillám**. A csillámos színeken apró csillagok csillognak.
