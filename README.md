@@ -40,7 +40,7 @@ Ez egy telepíthető webapp (PWA), ezért nem kell hozzá App Store, Mac vagy fe
 2. Koppints a **Megosztás** gombra (négyzet felfelé mutató nyíllal), majd válaszd a **Főképernyőhöz adás** pontot.
 3. A főképernyőn megjelenik a **Mici Színező** ikon. Innen indítva teljes képernyőn fut, böngészősáv nélkül.
 
-Ha nem szól a zene, nézd meg, hogy az iPad nincs-e némítva, és hogy fel van-e hangosítva. A böngészők csak az első koppintás után engednek hangot lejátszani, ezért a zene az első érintésre indul.
+A böngészők csak az első koppintás után engednek hangot lejátszani, ezért a zene az első érintésre indul. Az újabb iPadeken (iOS 17-től) a zene akkor is szól, ha az iPad némításra van állítva, ezért kikapcsolni az appon belüli ♪ gombbal lehet. Ha nem szól a zene, nézd meg, hogy fel van-e hangosítva az iPad, és hogy a ♪ gomb be van-e kapcsolva. Régebbi iPadeken a némítás a zenét is elnémítja.
 
 Tipp: kisgyereknek érdemes bekapcsolni az iPadben az **Irányított hozzáférést** (Beállítások → Kisegítő lehetőségek → Irányított hozzáférés). Így nem tud véletlenül kilépni az appból.
 

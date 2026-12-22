@@ -73,6 +73,9 @@
     if (ctx) return true;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return false;
+    // iPad: a „lejátszás” hangkategória miatt akkor is szól, ha a némítás be van kapcsolva
+    // (a zenét az appon belüli gombbal lehet kikapcsolni).
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
     ctx = new AC();
     master = ctx.createGain();
     master.gain.value = 0;
@@ -148,9 +151,24 @@
     }
   }
 
+  // Régebbi iPadeken a hang csak akkor „nyílik ki”, ha érintés közben azonnal megszólal
+  // valami: ezért egy néma, egyetlen mintás hangot játszunk le.
+  let unlocked = false;
+  function unlockIOS() {
+    if (unlocked || !ctx) return;
+    try {
+      const src = ctx.createBufferSource();
+      src.buffer = ctx.createBuffer(1, 1, 22050);
+      src.connect(ctx.destination);
+      src.start(0);
+      if (ctx.state === 'running') unlocked = true;
+    } catch (e) {}
+  }
+
   function play() {
     if (!setupAudio()) return;
     if (ctx.state !== 'running') ctx.resume().catch(() => {});
+    unlockIOS();
     if (playing) return;
     playing = true;
     master.gain.cancelScheduledValues(ctx.currentTime);
@@ -205,13 +223,19 @@
   function init() {
     syncButtons();
     document.querySelectorAll('.btn-music').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); toggle(); }));
-    // A böngészők csak érintés után engednek hangot: az első koppintásnál indul, ha be van kapcsolva.
+    // A böngészők csak érintés után engednek hangot. Az iPad Safari a koppintás elejét
+    // (pointerdown/touchstart) nem fogadja el, csak a végét, ezért arra is figyelünk.
+    // A figyelés megmarad: ha az iPad közben elnémította a hangot (pl. másik app, hívás),
+    // a következő koppintás újraindítja.
     const kick = (e) => {
-      if (e.target.closest && e.target.closest('.btn-music')) return;
-      if (wanted) play();
-      document.removeEventListener('pointerdown', kick, true);
+      if (!wanted) return;
+      if (e.target && e.target.closest && e.target.closest('.btn-music')) return;
+      if (!playing) play();
+      else if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
+      unlockIOS();
     };
-    document.addEventListener('pointerdown', kick, true);
+    ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach((ev) =>
+      document.addEventListener(ev, kick, { capture: true, passive: true }));
     document.addEventListener('visibilitychange', () => {
       if (!ctx) return;
       if (document.hidden) ctx.suspend().catch(() => {});
