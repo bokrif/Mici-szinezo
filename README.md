@@ -6,6 +6,8 @@
 
 Egyszerű, ingyenes színező és rajzoló app gyerekeknek, elsősorban iPadre. Eredetileg egy kislánynak készült, de bárki szabadon használhatja, továbbfejlesztheti és megoszthatja.
 
+> **In English:** Mici Színező is a free, simple coloring and drawing app for children, made mainly for iPad. It has ready-made pictures, several brushes, glitter and rainbow colors, and soft music box tunes. It runs in the browser, can be added to the home screen and works offline, with no ads, purchases or tracking. The interface is in Hungarian. Code, drawings, icons and music are available under the [MIT License](LICENSE).
+
 **Kipróbálás:** <https://bokrif.github.io/Mici-szinezo/>
 
 ## Tartalom
@@ -48,7 +50,10 @@ Más eszközökön (Android tablet, számítógép) is működik egy modern bön
 
 ## Adatvédelem
 
-Az app semmilyen adatot nem gyűjt és nem küld el. A rajzok csak az eszközön, a böngésző saját tárhelyén (IndexedDB) maradnak. Nincs benne analitika, követés vagy hirdetés. A rajz csak akkor hagyja el az eszközt, ha te magad mented el vagy osztod meg.
+Maga az app semmilyen adatot nem gyűjt és nem küld el. Nincs benne analitika, követés vagy hirdetés.
+
+- **Az eszközön marad:** a rajzok a böngésző saját tárhelyén (IndexedDB), valamint az, hogy a zene be vagy ki van-e kapcsolva (localStorage). A rajz csak akkor hagyja el az eszközt, ha te magad mented el vagy osztod meg.
+- **A tárhely:** az oldalt a GitHub Pages szolgálja ki. A GitHub a látogatók IP-címét biztonsági okból naplózza, ahogy azt a [GitHub Pages leírása](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) és a [GitHub adatvédelmi nyilatkozata](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) ismerteti. Ezekhez az adatokhoz az app készítője nem fér hozzá. Ha saját példányt teszel közzé máshol, ott az adott tárhely szabályai érvényesek.
 
 ## Saját példány készítése
 
@@ -99,12 +104,16 @@ A beküldött hozzájárulások ugyanazon MIT licenc alatt kerülnek a projektbe
 
 ## Készítés
 
-Ez a projekt az Anthropic AI-alapú kódolási asszisztense, a [Claude Code](https://claude.com/claude-code) segítségével készült. A kódot, a vonalrajzokat és az ikonokat is a Claude Code írta, illetve rajzolta.
+Ez a projekt az Anthropic AI-alapú kódolási asszisztense, a [Claude Code](https://claude.com/claude-code) segítségével készült. A kódot, a vonalrajzokat, az ikonokat és a saját zenedoboz-dallamot is a Claude Code készítette.
 
 ## Licenc
 
-A projekt az [MIT licenc](LICENSE) alatt érhető el. Ez a kódra és a benne lévő rajzokra, ikonokra is vonatkozik.
+A projekt az [MIT licenc](LICENSE) alatt érhető el. Ez a kódra és a benne lévő rajzokra, ikonokra és zenére is vonatkozik.
+
+A zenéből a *Csendes éj* (Franz Xaver Gruber, 1818) és a *Csengő (Jingle Bells)* (James Lord Pierpont, 1857) dallama közkincs, ezeket bárki szabadon használhatja. Az MIT licenc a saját dallamra és a zenét megszólaltató kódra (`music.js`) vonatkozik.
 
 Röviden: szabadon használhatod, másolhatod, módosíthatod, terjesztheted, akár üzleti célra is. Az egyetlen feltétel, hogy a szerzői jogi megjegyzést és a licenc szövegét meg kell tartanod a másolatokban. A szoftver „úgy, ahogy van” érhető el, mindenféle garancia nélkül. A licenc pontos, jogilag irányadó szövege a [LICENSE](LICENSE) fájlban olvasható (angolul).
+
+A tartalom nagy része mesterséges intelligenciával készült, és országonként eltérhet, hogy az ilyen tartalmat mennyire védi szerzői jog. A licenc annyiban érvényes, amennyiben a tartalom szerzői jogi védelem alatt áll.
 
 © 2026 bokrif
